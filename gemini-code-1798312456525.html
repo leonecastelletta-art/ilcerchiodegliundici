@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Il Cerchio degli Undici</title>
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --card: #fffdf9;
+      --text: #2c2926;
+      --muted: #6f685f;
+      --accent: #556352;
+      --accent-hover: #445042;
+      --border: #e5dfd3;
+      --soft: #efeae0;
+      --danger: #8c4a3c;
+      --shadow: 0 8px 28px rgba(44, 41, 38, 0.06);
+      --radius: 16px;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 20px 16px 60px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 20px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .enso {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: 1.65rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--text);
+    }
+
+    .btn-settings {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .btn-settings:hover {
+      background: var(--soft);
+      border-color: #d6cebe;
+    }
+
+    .btn-settings svg {
+      width: 16px;
+      height: 16px;
+      display: block;
+    }
+
+    /* Intro */
+    .subtitle {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    /* Input Card */
+    .input-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 105px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-family: var(--sans);
+      font-size: 1rem;
+      color: var(--text);
+      background: #faf8f3;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    textarea:focus {
+      border-color: var(--accent);
+      background: #fff;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .chip {
+      background: var(--soft);
+      border: 1px solid transparent;
+      color: var(--muted);
+      font-size: 0.82rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .chip:hover {
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 24px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--soft);
+      color: var(--text);
+    }
+
+    /* Status / Error */
+    .status-box {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 20px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .status-box.show {
+      display: block;
+    }
+
+    .status-box.error {
+      border-color: #e4c5be;
+      background: #fdf6f4;
+    }
+
+    .status-title {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+    }
+
+    .status-text {
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 520px;
+      margin: 0 auto 16px;
+    }
+
+    /* Zen Loader */
+    .spinner {
+      width: 38px;
+      height: 38px;
+      margin: 0 auto 14px;
+      border: 3px solid var(--soft);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Toolbar results */
+    .results-toolbar {
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .results-toolbar.show {
+      display: flex;
+    }
+
+    .results-count {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      color: var(--muted);
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--soft);
+    }
+
+    .master-name {
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .master-tradition {
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .master-quote {
+      font-family: var(--serif);
+      font-size: 1.08rem;
+      line-height: 1.65;
+      color: #36322d;
+      margin-bottom: 16px;
+      white-space: pre-wrap;
+    }
+
+    .btn-copy-one {
+      align-self: flex-end;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.78rem;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn-copy-one:hover {
+      background: var(--soft);
+      color: var(--text);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(44, 41, 38, 0.45);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 440px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.16);
+    }
+
+    .modal h2 {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+    }
+
+    .modal p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .modal input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+      background: #faf8f3;
+      color: var(--text);
+    }
+
+    .modal a {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-danger {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid #e4c5be;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      margin-right: auto;
+    }
+
+    @media (max-width: 520px) {
+      h1 { font-size: 1.35rem; }
+      .actions { flex-direction: column; align-items: stretch; }
+      .btn-primary, .btn-secondary { width: 100%; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <svg class="enso" viewBox="0 0 100 100" fill="none" stroke="#556352" stroke-width="7" stroke-linecap="round">
+          <path d="M78 24 A 38 38 0 1 0 85 60" />
+        </svg>
+        <h1>Il Cerchio degli Undici</h1>
+      </div>
+      <button class="btn-settings" id="openSettings" type="button" aria-label="Impostazioni">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+        <span>Impostazioni</span>
+      </button>
+    </header>
+
+    <p class="subtitle">Condividi uno stato d'animo, un dubbio o una domanda.<br />Undici voci ti risponderanno insieme.</p>
+
+    <section class="input-card">
+      <textarea id="userInput" placeholder="Scrivi come ti senti oggi oppure fai una domanda... (es. Mi sento triste / Come trovare calma quando tutto corre?)"></textarea>
+      <div class="chips">
+        <button class="chip" type="button">Mi sento triste</button>
+        <button class="chip" type="button">Sono stanco di correre</button>
+        <button class="chip" type="button">Ho paura di sbagliare</button>
+        <button class="chip" type="button">Cos'è la vera libertà?</button>
+      </div>
+      <div class="actions">
+        <button class="btn-secondary" id="clearBtn" type="button">Nuova domanda</button>
+        <button class="btn-primary" id="askBtn" type="button">Chiedi al Cerchio →</button>
+      </div>
+    </section>
+
+    <div class="status-box" id="loadingBox">
+      <div class="spinner"></div>
+      <div class="status-title">Il Cerchio sta ascoltando...</div>
+      <div class="status-text">Un momento di silenzio mentre le undici voci prendono forma.</div>
+    </div>
+
+    <div class="status-box error" id="errorBox">
+      <div class="status-title">Un attimo di silenzio imprevisto</div>
+      <div class="status-text" id="errorText">Verifica di aver inserito una chiave API valida nelle Impostazioni.</div>
+      <button class="btn-secondary" id="errorSettingsBtn" type="button">Apri Impostazioni</button>
+    </div>
+
+    <div class="results-toolbar" id="resultsToolbar">
+      <span class="results-count">Le risposte degli Undici</span>
+      <button class="btn-secondary" id="copyAllBtn" type="button">Copia tutto (per WhatsApp)</button>
+    </div>
+
+    <div class="grid" id="resultsGrid"></div>
+  </div>
+
+  <!-- Modal Impostazioni -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal">
+      <h2>Impostazioni API</h2>
+      <p>
+        Per far rispondere i filosofi con l'intelligenza artificiale su GitHub Pages, inserisci la tua chiave gratuita di
+        <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>.
+        La chiave resta salvata solo sul tuo dispositivo.
+      </p>
+      <input type="password" id="apiKeyInput" placeholder="Incolla qui la chiave API (AIza...)" autocomplete="off" />
+      <div class="modal-actions">
+        <button class="btn-danger" id="removeKeyBtn" type="button">Rimuovi</button>
+        <button class="btn-secondary" id="closeSettingsBtn" type="button">Chiudi</button>
+        <button class="btn-primary" id="saveKeyBtn" type="button">Salva chiave</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "cerchio_gemini_api_key";
+
+    const MASTERS = [
+      { name: "Budda", tradition: "Dharma & Consapevolezza" },
+      { name: "Gesù", tradition: "Vangelo & Compassione" },
+      { name: "Anandamurti", tradition: "Tantra & Neoumanesimo" },
+      { name: "Socrate", tradition: "Maieutica & Ricerca" },
+      { name: "Nietzsche", tradition: "Volontà & Spirito Libero" },
+      { name: "Rumi", tradition: "Sufismo & Poesia" },
+      { name: "Osho", tradition: "Meditazione & Presenza" },
+      { name: "Laozi", tradition: "Tao & Wu Wei" },
+      { name: "Spinoza", tradition: "Etica & Natura" },
+      { name: "Ramana Maharshi", tradition: "Advaita & Indagine del Sé" },
+      { name: "Marco Aurelio", tradition: "Stoicismo" }
+    ];
+
+    const userInput = document.getElementById("userInput");
+    const askBtn = document.getElementById("askBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const loadingBox = document.getElementById("loadingBox");
+    const errorBox = document.getElementById("errorBox");
+    const errorText = document.getElementById("errorText");
+    const resultsToolbar = document.getElementById("resultsToolbar");
+    const resultsGrid = document.getElementById("resultsGrid");
+    const copyAllBtn = document.getElementById("copyAllBtn");
+
+    const settingsModal = document.getElementById("settingsModal");
+    const apiKeyInput = document.getElementById("apiKeyInput");
+
+    let currentResponses = [];
+    let lastQuery = "";
+
+    // Suggerimenti rapidi
+    document.querySelectorAll(".chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        userInput.value = chip.textContent;
+        userInput.focus();
+      });
+    });
+
+    // Modal
+    function openSettings() {
+      apiKeyInput.value = localStorage.getItem(STORAGE_KEY) || "";
+      settingsModal.classList.add("show");
+    }
+    function closeSettings() {
+      settingsModal.classList.remove("show");
+    }
+
+    document.getElementById("openSettings").addEventListener("click", openSettings);
+    document.getElementById("errorSettingsBtn").addEventListener("click", openSettings);
+    document.getElementById("closeSettingsBtn").addEventListener("click", closeSettings);
+    settingsModal.addEventListener("click", (e) => {
+      if (e.target === settingsModal) closeSettings();
+    });
+
+    document.getElementById("saveKeyBtn").addEventListener("click", () => {
+      const val = apiKeyInput.value.trim();
+      if (val) localStorage.setItem(STORAGE_KEY, val);
+      closeSettings();
+    });
+
+    document.getElementById("removeKeyBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      apiKeyInput.value = "";
+      closeSettings();
+    });
+
+    clearBtn.addEventListener("click", () => {
+      userInput.value = "";
+      resultsGrid.innerHTML = "";
+      resultsToolbar.classList.remove("show");
+      errorBox.classList.remove("show");
+      currentResponses = [];
+      userInput.focus();
+    });
+
+    userInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        askCircle();
+      }
+    });
+
+    askBtn.addEventListener("click", askCircle);
+
+    async function askCircle() {
+      const query = userInput.value.trim();
+      if (!query) {
+        userInput.focus();
+        return;
+      }
+
+      const apiKey = (localStorage.getItem(STORAGE_KEY) || "").trim();
+      if (!apiKey) {
+        errorText.textContent = "Inserisci prima la tua chiave API gratuita di Google AI Studio nelle Impostazioni.";
+        errorBox.classList.add("show");
+        openSettings();
+        return;
+      }
+
+      lastQuery = query;
+      askBtn.disabled = true;
+      errorBox.classList.remove("show");
+      resultsToolbar.classList.remove("show");
+      resultsGrid.innerHTML = "";
+      loadingBox.classList.add("show");
+
+      const prompt = `Sei un simulatore filosofico fedele allo stile, al tono e al pensiero di 11 maestri.
+L'utente ha scritto: "${query}"
+
+Rispondi in italiano, in prima persona, con una risposta breve ma profonda (2-4 frasi autentiche ciascuno) per ognuno di questi 11 maestri nell'ordine esatto:
+Budda, Gesù, Anandamurti, Socrate, Nietzsche, Rumi, Osho, Laozi, Spinoza, Ramana Maharshi, Marco Aurelio.
+
+Restituisci SOLO un array JSON valido di oggetti con le chiavi "name" e "text", senza markdown né testo extra.`;
+
+      try {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }],
+              generationConfig: {
+                responseMimeType: "application/json",
+                temperature: 0.8
+              }
+            })
+          }
+        );
+
+        if (!res.ok) {
+          throw new Error("Errore API (" + res.status + "). Controlla la chiave API.");
+        }
+
+        const data = await res.json();
+        const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "[]";
+        const parsed = JSON.parse(raw);
+
+        if (!Array.isArray(parsed) || parsed.length === 0) {
+          throw new Error("Formato risposta non valido.");
+        }
+
+        currentResponses = parsed;
+        renderResponses(parsed);
+      } catch (err) {
+        errorText.textContent = err.message || "Non è stato possibile raggiungere il Cerchio. Riprova.";
+        errorBox.classList.add("show");
+      } finally {
+        loadingBox.classList.remove("show");
+        askBtn.disabled = false;
+      }
+    }
+
+    function renderResponses(list) {
+      resultsGrid.innerHTML = "";
+      list.forEach((item, index) => {
+        const meta = MASTERS[index] || MASTERS.find(m => m.name.toLowerCase() === (item.name || "").toLowerCase()) || { tradition: "" };
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const top = document.createElement("div");
+        const header = document.createElement("div");
+        header.className = "card-header";
+        header.innerHTML = `
+          <div>
+            <div class="master-name">${escapeHtml(item.name || meta.name || "")}</div>
+            <div class="master-tradition">${escapeHtml(meta.tradition || "")}</div>
+          </div>
+        `;
+
+        const quote = document.createElement("p");
+        quote.className = "master-quote";
+        quote.textContent = item.text || "";
+
+        top.appendChild(header);
+        top.appendChild(quote);
+
+        const copyBtn = document.createElement("button");
+        copyBtn.className = "btn-copy-one";
+        copyBtn.type = "button";
+        copyBtn.textContent = "Copia";
+        copyBtn.addEventListener("click", () => {
+          navigator.clipboard.writeText(`${item.name}: "${item.text}"`);
+          copyBtn.textContent = "Copiato!";
+          setTimeout(() => (copyBtn.textContent = "Copia"), 1500);
+        });
+
+        card.appendChild(top);
+        card.appendChild(copyBtn);
+        resultsGrid.appendChild(card);
+      });
+      resultsToolbar.classList.add("show");
+    }
+
+    copyAllBtn.addEventListener("click", () => {
+      if (!currentResponses.length) return;
+      const lines = [
+        `*Il Cerchio degli Undici*`,
+        `_${lastQuery}_`,
+        ""
+      ];
+      currentResponses.forEach(item => {
+        lines.push(`*${item.name}*`);
+        lines.push(item.text);
+        lines.push("");
+      });
+      navigator.clipboard.writeText(lines.join("\n"));
+      copyAllBtn.textContent = "Copiato per WhatsApp!";
+      setTimeout(() => (copyAllBtn.textContent = "Copia tutto (per WhatsApp)"), 1800);
+    });
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[s]));
+    }
+  </script>
+</body>
+</html>
